@@ -15,7 +15,10 @@ get_memory_usage(){
     echo
 
     echo "=== Recent OOM (out of memory) events ==="
-    journalctl -k --since "24 hours ago" | grep -Ei 'oom|out of memory'
+    
+    if ! journalctl -k --since "24 hours ago" | grep -Ei 'oom|out of memory'
+    then
+        echo "No recent OOM events."
+    fi
     echo
-
 }
